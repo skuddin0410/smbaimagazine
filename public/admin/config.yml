@@ -2,7 +2,7 @@
 # Editor settings for SMB AI Magazine. The two lines marked FILL IN are set at launch.
 backend:
   name: github
-  repo: OWNER/smbaimagazine   # FILL IN: the GitHub account/repository name
+  repo: skuddin0410/smbaimagazine
   branch: main
   base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev   # FILL IN: the sign-in helper address
 

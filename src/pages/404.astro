@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found – SMB AI Magazine" noindex>
+  <div style="max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:16px;padding:40px 0">
+    <h1 class="h" style="font-size:42px">We couldn't find that page</h1>
+    <p>Try a search, or go back to the <a href="/" style="color:var(--accent);font-weight:600">homepage</a>.</p>
+    <form action="/search/" style="display:flex;gap:8px;justify-content:center"><label for="q4" class="sr">Search</label><input id="q4" name="q" type="search" placeholder="Search articles"><button class="btn btn-accent">Search</button></form>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search – SMB AI Magazine" noindex>
+  <h1 class="h" style="font-size:42px;margin-bottom:24px">Search</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <div id="search"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    const ui = new PagefindUI({ element: '#search', showSubResults: false, showImages: true });
+    const q = new URLSearchParams(location.search).get('q'); if (q) ui.triggerSearch(q);
+  </script>
+</Base>

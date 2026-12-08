@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { allArticles } from '../lib/content';
+const all = await allArticles();
+const authors = (await getCollection('authors')).map((a) => ({ a, n: all.filter((x) => x.data.author === a.id).length })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n);
+---
+<Base title="Our Authors – SMB AI Magazine">
+  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <h1 class="h" style="font-size:42px">Our Authors</h1>
+    {authors.map(({ a, n }) => (
+      <a href={`/author/${a.id}/`} style="display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--line)">
+        <span class="h" style="font-size:24px">{a.data.name}</span>
+        {a.body?.trim() && <span style="color:#333">{a.body.trim()}</span>}
+        <span class="meta">{n} {n === 1 ? 'article' : 'articles'}</span>
+      </a>
+    ))}
+  </div>
+</Base>

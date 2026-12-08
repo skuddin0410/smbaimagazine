@@ -1,0 +1,29 @@
+{
+  "name": "SMB AI Magazine",
+  "tagline": "Practical AI intelligence for Canadian small and mid-sized businesses.",
+  "group": "A CanadianSME Media Group publication",
+  "accent": "#2B4F96",
+  "logo": "/wp-content/uploads/2026/08/AI-Black-magazine-logo.jpg-Photoroom-1-1.png",
+  "currentIssue": "https://e.issuu.com/embed.html?d=smb_ai_magazine_november_2026&u=canadiansme",
+  "contactFormUrl": "https://forms.canadiansme.ca/t/aU1XT2WTMUus",
+  "newsletterFormUrl": "",
+  "advertiseEmail": "amanda@canadiansme.ca",
+  "menu": [
+    { "label": "Artificial Intelligence", "url": "/category/artificial-intelligence/" },
+    { "label": "AI Innovation", "url": "/category/ai-innovation/" },
+    { "label": "AI and Automation", "url": "/category/ai-and-automation/" },
+    { "label": "Email Interviews", "url": "/category/email-interview/" },
+    { "label": "Latest News", "url": "/category/latest-news/" },
+    { "label": "Podcast", "url": "/podcast/" },
+    { "label": "Events", "url": "/events/" },
+    { "label": "About", "url": "/about-us/" }
+  ],
+  "social": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/the-canadiansme-ai-business-review/" },
+    { "label": "X", "url": "https://x.com/aibusinessmag" },
+    { "label": "Instagram", "url": "https://www.instagram.com/aibusinessreview/" },
+    { "label": "Facebook", "url": "https://www.facebook.com/people/AI-Business-Review-Magazine/61587348400476/" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@SMBAIHUB/featured" },
+    { "label": "Podcast site", "url": "https://www.smbaipodcast.com/" }
+  ]
+}

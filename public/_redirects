@@ -1,0 +1,11 @@
+/feed/ /feed.xml 301
+/feed /feed.xml 301
+/wp-sitemap.xml /sitemap-index.xml 301
+/typography-post-elements/ / 301
+/test-post-cd471cd6-b450-4126-b86f-4eca437887d4-f32d5fe4f54cefed/ / 301
+/category/:cat/page/:n/ /category/:cat/:n/ 301
+/tag/:tag/page/:n/ /tag/:tag/:n/ 301
+/author/:a/page/:n/ /author/:a/:n/ 301
+/page/:n/ /latest/:n/ 301
+/wp-admin/* / 302
+/wp-login.php / 302

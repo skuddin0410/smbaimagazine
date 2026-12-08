@@ -1,0 +1,14 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import categories from '../../../data/categories.json';
+import { allArticles } from '../../../lib/content';
+export async function getStaticPaths({ paginate }: any) {
+  const all = await allArticles();
+  return categories.flatMap((c) => {
+    const list = all.filter((a) => a.data.categories.includes(c.slug));
+    return list.length ? paginate(list, { params: { cat: c.slug }, props: { name: c.name, intro: c.description }, pageSize: 24 }) : [];
+  });
+}
+const { page, name, intro } = Astro.props as any;
+---
+<ListPage title={name} intro={intro} page={page} />

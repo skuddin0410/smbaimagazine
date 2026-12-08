@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+interface Props { id: string; description?: string }
+const entry = await getEntry('pages', Astro.props.id);
+const { Content } = await render(entry!);
+---
+<Base title={`${entry!.data.title} – SMB AI Magazine`} description={Astro.props.description}>
+  <div style="display:flex;flex-direction:column;gap:24px;align-items:center">
+    <h1 class="h" style="font-size:42px;max-width:720px;width:100%">{entry!.data.heading ?? entry!.data.title}</h1>
+    <div class="prose" style="width:100%"><Content /></div>
+    <div style="width:100%;max-width:1000px"><slot /></div>
+  </div>
+</Base>

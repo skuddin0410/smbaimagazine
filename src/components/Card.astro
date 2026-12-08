@@ -1,0 +1,27 @@
+---
+import { url, fmtDate, catName, firstCat, type Article } from '../lib/content';
+interface Props { a: Article; size?: 'card' | 'row' | 'text' }
+const { a, size = 'card' } = Astro.props;
+const c = firstCat(a);
+---
+{size === 'card' && (
+  <a href={url(a)} class="card">
+    {a.data.image ? <img class="thumb" src={a.data.image} alt="" loading="lazy" style="aspect-ratio:3/2"> : <div class="thumb" style="aspect-ratio:3/2"></div>}
+    {c && <span class="kick">{catName(c)}</span>}
+    <span class="h">{a.data.title}</span>
+    <span class="meta">{fmtDate(a.data.date)}</span>
+  </a>
+)}
+{size === 'row' && (
+  <a href={url(a)} class="row">
+    {a.data.image ? <img class="thumb" src={a.data.image} alt="" loading="lazy"> : <div class="thumb" style="width:120px;height:80px;flex:none"></div>}
+    <span style="display:flex;flex-direction:column;gap:6px"><span class="h" style="font-size:18px">{a.data.title}</span><span class="meta">{fmtDate(a.data.date)}</span></span>
+  </a>
+)}
+{size === 'text' && (
+  <a href={url(a)} style="display:flex;flex-direction:column;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)">
+    {c && <span class="kick">{catName(c)}</span>}
+    <span class="h" style="font-size:19px">{a.data.title}</span>
+    <span class="meta">{fmtDate(a.data.date)}</span>
+  </a>
+)}

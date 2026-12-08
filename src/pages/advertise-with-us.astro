@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const mail = `mailto:${site.advertiseEmail}?subject=${encodeURIComponent('Advertising enquiry – SMB AI Magazine')}`;
+const options = [
+  { id: 'full-page-ads', name: 'Full-page print and digital ads', text: 'A full page in SMB AI Magazine, in the monthly issue that readers flip through online and share with their teams. Best for brand launches and campaigns that need room to tell a story.', good: 'Brand awareness, product launches, recruitment' },
+  { id: 'web-banners', name: 'Web banners', text: 'Banner placements across smbaimagazine.com, on the homepage, article pages and category pages, so your message sits beside the AI news business owners are already reading.', good: 'Always-on visibility, driving traffic to a landing page' },
+  { id: 'eblasts', name: 'eBlasts', text: 'A dedicated email sent on your behalf to our newsletter subscribers: decision-makers at Canadian small and mid-sized businesses who opted in to hear about AI and technology.', good: 'Event registrations, webinars, offers with a deadline' },
+  { id: 'sponsored-articles', name: 'Sponsored articles', text: 'A story about your product, research or point of view, written to our editorial standards and clearly labelled as sponsored. It stays on the site, is shared on our social channels and keeps bringing in readers from search.', good: 'Thought leadership, explaining a complex product, SEO value' },
+  { id: 'sponsored-podcasts', name: 'Sponsored podcasts', text: 'Sponsor an episode of the SMB AI podcast or join our hosts as a guest. Your company is mentioned in the episode, on the episode page and in the promotion around it.', good: 'Trust, executive profile, reaching listeners on the go' },
+];
+---
+<Base title="Advertise With Us – SMB AI Magazine" description="Reach Canadian small and mid-sized business decision-makers with full-page ads, web banners, eBlasts, sponsored articles and sponsored podcasts in SMB AI Magazine.">
+  <section style="background:#111;color:#fff;border-radius:6px;padding:48px 32px;margin-bottom:40px">
+    <p class="kick" style="color:#9fb4e0">Advertise With Us</p>
+    <h1 class="h" style="color:#fff;font-size:clamp(32px,5vw,52px);max-width:820px;margin:8px 0 16px">Put your brand in front of the people deciding how Canadian businesses use AI.</h1>
+    <p style="max-width:720px;font-size:18px;color:#ddd">SMB AI Magazine is read by owners, CEOs and managers of Canadian small and mid-sized businesses who are looking for practical ways to use AI. If you are a marketing manager, marketing director or CEO who wants to reach them, we can build a package around your goals and budget.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn-accent" href={mail}>Request the media kit</a>
+      <a class="btn btn-line" style="color:#fff;border-color:#fff" href="/get-in-touch/">Contact our team</a>
+    </div>
+  </section>
+
+  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="who">
+    <h2 id="who" class="h" style="font-size:30px">Who you reach</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Business decision-makers</h3><p>Founders, CEOs and senior managers who choose the tools, services and partners their companies buy.</p></div>
+      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Readers who are ready to act</h3><p>Our readers come to learn how to apply AI, automation and new technology in their own business, not just to read headlines.</p></div>
+      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Part of a wider network</h3><p>{site.group}. Packages can include our sister magazines, newsletters, podcasts and events across Canada.</p></div>
+      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Content that lasts</h3><p>Sponsored articles and podcast episodes stay online and keep attracting readers through search and social sharing.</p></div>
+    </div>
+  </section>
+
+  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="options">
+    <h2 id="options" class="h" style="font-size:30px">Ways to advertise</h2>
+    <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
+      {options.map((o) => (
+        <article id={o.id} class="card" style="padding:24px;border-left:4px solid var(--accent)">
+          <h3 class="h" style="font-size:22px">{o.name}</h3>
+          <p style="margin:8px 0">{o.text}</p>
+          <p class="meta"><strong>Works well for:</strong> {o.good}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="how">
+    <h2 id="how" class="h" style="font-size:30px">How it works</h2>
+    <ol style="font-size:17px;line-height:1.7;padding-left:22px;margin-top:12px">
+      <li>Tell us what you want to achieve: awareness, leads, event sign-ups or thought leadership.</li>
+      <li>We send you the media kit with rates, dates and specifications.</li>
+      <li>We agree on a package and a schedule that fits your campaign.</li>
+      <li>Your campaign goes live, and we share the results with you afterwards.</li>
+    </ol>
+  </section>
+
+  <section style="background:var(--accent);color:#fff;border-radius:6px;padding:36px 28px;margin:40px 0;text-align:center">
+    <h2 class="h" style="font-size:30px;color:#fff">Ready to plan your campaign?</h2>
+    <p style="margin:10px auto 20px;max-width:620px">Email <a href={mail} style="color:#fff;text-decoration:underline">{site.advertiseEmail}</a> or use our contact form, and our partnerships team will get back to you.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="btn btn-dark" href={mail}>Email our team</a>
+      <a class="btn btn-line" style="color:#fff;border-color:#fff" href="/get-in-touch/">Contact form</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { allArticles } from '../../lib/content';
+export async function getStaticPaths({ paginate }: any) {
+  return paginate(await allArticles(), { pageSize: 24 });
+}
+const { page } = Astro.props as any;
+---
+<ListPage title="Latest articles" page={page} />

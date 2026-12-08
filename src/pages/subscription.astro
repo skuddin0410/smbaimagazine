@@ -1,0 +1,9 @@
+---
+import SimplePage from '../components/SimplePage.astro';
+import site from '../data/site.json';
+---
+<SimplePage id="subscription" description="Subscribe to SMB AI Magazine for free.">
+  {site.newsletterFormUrl
+    ? <iframe src={site.newsletterFormUrl} title="Newsletter signup form" style="width:100%;height:560px;border:0" loading="lazy"></iframe>
+    : <p style="text-align:center;font-size:18px">To subscribe, <a href="/get-in-touch/" style="color:var(--accent);font-weight:600">send us a note</a> and we will add you to the list.</p>}
+</SimplePage>

@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Editor settings for SMB AI Magazine. The two lines marked FILL IN are set at launch.
+backend:
+  name: github
+  repo: OWNER/smbaimagazine   # FILL IN: the GitHub account/repository name
+  branch: main
+  base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev   # FILL IN: the sign-in helper address
+
+site_url: https://smbaimagazine.com
+display_url: https://smbaimagazine.com
+logo_url: /favicon.png
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: src/content/articles
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime }
+      - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - label: Categories
+        name: categories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+              - { label: "AI Agents", value: "ai-agents" }
+              - { label: "AI and automation", value: "ai-and-automation" }
+              - { label: "AI Data", value: "ai-data" }
+              - { label: "AI Entrepreneurs", value: "ai-entrepreneurs" }
+              - { label: "AI Innovation", value: "ai-innovation" }
+              - { label: "AI Leadership", value: "ai-leadership" }
+              - { label: "AI Sovereignty", value: "ai-sovereignty" }
+              - { label: "AI Threat", value: "ai-threat" }
+              - { label: "AI Tools", value: "ai-tools" }
+              - { label: "Artificial intelligence", value: "artificial-intelligence" }
+              - { label: "Banking", value: "banking" }
+              - { label: "Brands", value: "brands" }
+              - { label: "Business Growth", value: "business-growth" }
+              - { label: "Canadian Businesses", value: "canadian-businesses" }
+              - { label: "Cashflow", value: "cashflow" }
+              - { label: "Customer Support", value: "customer-support" }
+              - { label: "Ecommerce", value: "ecommerce" }
+              - { label: "Email Interview", value: "email-interview" }
+              - { label: "Finance", value: "finance" }
+              - { label: "Healthcare", value: "healthcare" }
+              - { label: "Innovation", value: "innovation" }
+              - { label: "Insurance", value: "insurance" }
+              - { label: "Investment", value: "investment" }
+              - { label: "Latest News", value: "latest-news" }
+              - { label: "Laws", value: "laws" }
+              - { label: "Manufacturer", value: "manufacturer" }
+              - { label: "Marketing", value: "marketing" }
+              - { label: "Payment", value: "payment" }
+              - { label: "Podcast", value: "podcast" }
+              - { label: "Retail", value: "retail" }
+              - { label: "Safety", value: "safety" }
+              - { label: "Security", value: "security" }
+              - { label: "Small Business", value: "small-business" }
+              - { label: "Supply", value: "supply" }
+              - { label: "Sustainability", value: "sustainability" }
+              - { label: "Technology", value: "technology" }
+              - { label: "Uncategorized", value: "uncategorized" }
+              - { label: "Workforce", value: "workforce" }
+              - { label: "Workplace", value: "workplace" }
+      - label: Tags (optional)
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options:
+              - { label: "August 2026", value: "august-2026" }
+              - { label: "December 2025", value: "december-2025" }
+              - { label: "December 2026", value: "december-2026" }
+              - { label: "jan", value: "jan" }
+              - { label: "January 2026", value: "january-2026" }
+              - { label: "July 2026", value: "july-2026" }
+              - { label: "June 2026", value: "june-2026" }
+              - { label: "March 2026", value: "march-2026" }
+              - { label: "May 2026", value: "may-2026" }
+              - { label: "November 2025", value: "november-2025" }
+              - { label: "November 2026", value: "november-2026" }
+              - { label: "October 2025", value: "october-2025" }
+              - { label: "October 2026", value: "october-2026" }
+              - { label: "September 2026", value: "september-2026" }
+      - { label: Main image, name: image, widget: image, required: false, hint: "Shown at the top of the article and when it is shared on social media. Wide images (16:9) look best." }
+      - { label: Image description, name: imageAlt, widget: string, required: false, hint: "Describe the image in a few words, for screen readers and Google." }
+      - { label: Short summary, name: excerpt, widget: text, required: false, hint: "One or two sentences shown on the homepage and category pages." }
+      - { label: Google title (optional), name: seoTitle, widget: string, required: false, hint: "Leave empty to use the article title." }
+      - { label: Google description (optional), name: seoDescription, widget: text, required: false, hint: "Leave empty to use the short summary." }
+      - { label: Podcast player link (optional), name: podcast, widget: string, required: false, hint: "For podcast episodes: the player.simplecast.com link." }
+      - { label: YouTube video IDs (optional), name: youtube, widget: list, required: false, hint: "The code after watch?v= in a YouTube link." }
+      - { label: Hide from site (draft), name: draft, widget: boolean, default: false, required: false }
+      - { label: Article text, name: body, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Event name, name: title, widget: string }
+      - { label: Start date, name: date, widget: datetime }
+      - { label: End date, name: endDate, widget: datetime, required: false }
+      - { label: Location, name: location, widget: string, hint: "City, venue, or 'Online'" }
+      - { label: Registration link, name: link, widget: string, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Description, name: body, widget: markdown, required: false }
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    folder: src/content/authors
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role or company, name: role, widget: string, required: false }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Bio, name: body, widget: markdown, required: false }
+
+  - name: pages
+    label: Pages
+    folder: src/content/pages
+    create: false
+    delete: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Page heading (optional), name: heading, widget: string, required: false }
+      - { label: Google description (optional), name: seoDescription, widget: text, required: false }
+      - { label: Magazine issue embed link (optional), name: issuu, widget: string, required: false }
+      - { label: YouTube video IDs (optional), name: youtube, widget: list, required: false }
+      - { label: Page text, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site name, menu, latest issue and forms
+        file: src/data/site.json
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Group line, name: group, widget: string }
+          - { label: Brand colour, name: accent, widget: color }
+          - { label: Logo, name: logo, widget: string }
+          - { label: Latest magazine issue (Issuu embed link), name: currentIssue, widget: string, hint: "Change this each month when the new issue is out." }
+          - { label: Contact form link, name: contactFormUrl, widget: string }
+          - { label: Newsletter form link, name: newsletterFormUrl, widget: string, required: false }
+          - { label: Advertising email, name: advertiseEmail, widget: string }
+          - label: Main menu
+            name: menu
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Link, name: url, widget: string }
+          - label: Social links
+            name: social
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Link, name: url, widget: string }

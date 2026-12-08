@@ -1,0 +1,34 @@
+:root{--accent:#2B4F96;--accent-dark:#1E3A70;--ink:#111;--muted:#5c5c5c;--line:#e3e3e3;--soft:#f5f6f8;--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Inter Variable',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.kick{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.h{font-family:var(--serif);font-weight:700;margin:0;color:var(--ink);line-height:1.2}
+.meta{font-size:13px;color:var(--muted)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;border-top:3px solid var(--ink);padding-top:12px;margin-bottom:20px;gap:12px}
+.sec h2{font-size:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:600;border:0;cursor:pointer;font-family:var(--sans);font-size:15px}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-dark);text-decoration:none}
+.btn-dark{background:var(--ink);color:#fff}.btn-line{border:1px solid var(--ink)}
+.thumb{display:block;width:100%;object-fit:cover;border-radius:4px;background:#e9e7e2}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .h{font-size:20px}
+.row{display:flex;gap:16px}
+.row img{flex:none;width:120px;height:80px}
+.sr{position:absolute;left:-9999px}
+.prose{font-size:18px;line-height:1.7;max-width:720px}
+.prose h2{font-family:var(--serif);font-size:28px;margin:1.6em 0 .5em}
+.prose h3,.prose h4,.prose h5{font-family:var(--serif);font-size:22px;margin:1.4em 0 .4em}
+.prose a{color:var(--accent);text-decoration:underline}
+.prose img{border-radius:4px;margin:12px 0}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.prose blockquote{margin:1.5em 0;padding-left:20px;border-left:3px solid var(--accent);font-style:italic}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.prose td,.prose th{border:1px solid var(--line);padding:8px}
+.embed{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:4px}
+.pager{display:flex;gap:12px;justify-content:center;margin-top:40px}
+input[type=search],input[type=email]{height:44px;border:1px solid #c9c7c1;border-radius:4px;padding:0 14px;font:400 15px var(--sans)}

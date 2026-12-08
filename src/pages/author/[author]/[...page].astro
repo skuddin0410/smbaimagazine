@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ListPage from '../../../components/ListPage.astro';
+import { allArticles } from '../../../lib/content';
+export async function getStaticPaths({ paginate }: any) {
+  const all = await allArticles();
+  const authors = await getCollection('authors');
+  return authors.flatMap((au) => {
+    const list = all.filter((a) => a.data.author === au.id);
+    return list.length ? paginate(list, { params: { author: au.id }, props: { name: au.data.name, intro: au.body?.trim() }, pageSize: 24 }) : [];
+  });
+}
+const { page, name, intro } = Astro.props as any;
+---
+<ListPage title={name} intro={intro} page={page} />

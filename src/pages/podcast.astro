@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { allArticles } from '../lib/content';
+const entry = await getEntry('pages', 'podcast');
+const { Content } = await render(entry!);
+const episodes = (await allArticles()).filter((a) => a.data.categories.includes('podcast'));
+---
+<Base title="SMB AI Podcast – AI Breakdown – SMB AI Magazine" description="Practical AI conversations for Canadian small and mid-sized businesses, hosted by Varun K. Sirohi and Kree Govender.">
+  <div style="display:flex;flex-direction:column;gap:48px">
+    <section style="display:flex;flex-direction:column;gap:16px;align-items:center">
+      <span class="kick">SMB AI Podcast</span>
+      <h1 class="h" style="font-size:42px;text-align:center">{entry!.data.heading}</h1>
+      <div class="prose"><Content /></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-dark" href="https://www.smbaipodcast.com/" rel="noopener">Podcast website</a><a class="btn btn-line" href="/advertise-with-us/#sponsored-podcasts">Sponsor an episode</a></div>
+    </section>
+    {entry!.data.youtube && <section><div class="sec"><h2 class="h">Video series</h2><a class="meta" href="https://www.youtube.com/@SMBAIHUB/featured" rel="noopener">More on YouTube</a></div><div class="grid2">{entry!.data.youtube.map((id) => <iframe class="embed" src={`https://www.youtube-nocookie.com/embed/${id}`} title="SMB AI Podcast video" loading="lazy" allowfullscreen></iframe>)}</div></section>}
+    <section><div class="sec"><h2 class="h">All episodes</h2><span class="meta">{episodes.length} episodes</span></div><div class="grid4">{episodes.map((a) => <Card a={a} />)}</div></section>
+  </div>
+</Base>

@@ -1,0 +1,43 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+interface Props { id: string }
+const entry = await getEntry('pages', Astro.props.id);
+const { Content, headings } = await render(entry!);
+const toc = headings.filter((h) => h.depth === 2);
+const legal = [
+  { id: 'privacy', label: 'Privacy Policy' },
+  { id: 'terms', label: 'Terms and Conditions' },
+  { id: 'terms-of-use', label: 'Terms of Use' },
+  { id: 'accessibility', label: 'Accessibility' },
+];
+---
+<Base title={`${entry!.data.title} – SMB AI Magazine`} description={entry!.data.seoDescription}>
+  <nav class="meta" aria-label="Breadcrumb" style="margin-bottom:18px"><a href="/">Home</a> / <span>{entry!.data.title}</span></nav>
+  <section class="p-hero" style="padding:44px 48px">
+    <div class="txt">
+      <p class="kick">Legal</p>
+      <h1 class="h">{entry!.data.heading ?? entry!.data.title}</h1>
+      <p class="lead">SMB AI Magazine · Published by Cmarketing Inc., Mississauga, Ontario</p>
+    </div>
+  </section>
+  <div class="legal">
+    <aside class="toc">
+      {toc.length > 0 && <><p class="kick">On this page</p><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol></>}
+      <p class="kick" style="margin-top:24px">Legal pages</p>
+      <ul>{legal.map((l) => <li><a href={`/${l.id}/`} class={l.id === Astro.props.id ? 'on' : ''}>{l.label}</a></li>)}</ul>
+    </aside>
+    <article class="prose body"><Content /></article>
+  </div>
+</Base>
+<style>
+  .legal{display:flex;flex-wrap:wrap;gap:56px;margin-top:48px;align-items:flex-start}
+  .toc{flex:0 1 280px;position:sticky;top:20px;border:1px solid var(--line);border-radius:8px;padding:24px}
+  .toc ol,.toc ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .toc ul{list-style:none;padding:0}
+  .toc a:hover{color:var(--accent)}
+  .toc a.on{color:var(--accent);font-weight:700}
+  .body{flex:1 1 560px;max-width:780px}
+  .body :global(h2){scroll-margin-top:20px}
+  @media (max-width:900px){.toc{position:static;flex-basis:100%}}
+</style>

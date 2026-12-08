@@ -7,7 +7,7 @@ import { allArticles, catName, tagName, fmtDate, authorMap, url, firstCat } from
 
 export async function getStaticPaths() {
   const articles = await allArticles();
-  const pages = (await getCollection('pages')).filter((p) => !['podcast', 'get-in-touch', 'subscription', 'about-us'].includes(p.id));
+  const pages = (await getCollection('pages')).filter((p) => !['podcast', 'get-in-touch', 'subscription', 'about-us', 'privacy', 'terms', 'terms-of-use', 'accessibility'].includes(p.id));
   return [
     ...articles.map((a) => ({ params: { slug: a.id }, props: { kind: 'article', entry: a } })),
     ...pages.map((p) => ({ params: { slug: p.id }, props: { kind: 'page', entry: p } })),

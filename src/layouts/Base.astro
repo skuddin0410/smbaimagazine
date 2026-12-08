@@ -70,7 +70,10 @@ const year = new Date().getFullYear();
     <div style="display:flex;flex-direction:column"><strong style="color:#fff">Company</strong><a href="/about-us/">About Us</a><a href="/our-authors/">Our Authors</a><a href="/get-in-touch/">Contact</a><a href="/advertise-with-us/">Advertise With Us</a><a href="/subscription/">Newsletter</a></div>
     <div style="display:flex;flex-direction:column"><strong style="color:#fff">Follow</strong>{site.social.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}</div>
   </div>
-  <div class="wrap" style="border-top:1px solid #333;padding-top:16px;padding-bottom:24px;font-size:13px">© {year} {site.name}. All rights reserved.</div>
+  <div class="wrap" style="border-top:1px solid #333;padding-top:16px;padding-bottom:24px;font-size:13px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between">
+    <span>© {year} {site.name}, a CanadianSME Media Group publication by Cmarketing Inc. All rights reserved.</span>
+    <nav aria-label="Legal" style="display:flex;flex-wrap:wrap;gap:8px 18px"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a><a href="/terms-of-use/">Terms of Use</a><a href="/accessibility/">Accessibility</a><a href="/sitemap/">Sitemap</a></nav>
+  </div>
 </footer>
 </body>
 </html>

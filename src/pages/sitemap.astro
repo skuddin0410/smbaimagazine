@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import categories from '../data/categories.json';
+import { getCollection } from 'astro:content';
+import { allArticles, url } from '../lib/content';
+const all = await allArticles();
+const cats = categories.filter((c) => all.some((a) => a.data.categories.includes(c.slug)));
+const authors = (await getCollection('authors')).filter((au) => all.some((a) => a.data.author === au.id));
+const pages = [
+  ['Home', '/'], ['All articles', '/latest/'], ['Podcast', '/podcast/'], ['Events', '/events/'], ['About Us', '/about-us/'],
+  ['Our Authors', '/our-authors/'], ['Advertise With Us', '/advertise-with-us/'], ['Newsletter', '/subscription/'], ['Contact', '/get-in-touch/'], ['Search', '/search/'],
+  ['Privacy Policy', '/privacy/'], ['Terms and Conditions', '/terms/'], ['Terms of Use', '/terms-of-use/'], ['Accessibility', '/accessibility/'],
+];
+---
+<Base title="Sitemap – SMB AI Magazine" description="Every section, topic and article on SMB AI Magazine.">
+  <section class="p-hero" style="padding:44px 48px">
+    <div class="txt"><p class="kick">Sitemap</p><h1 class="h">Find your way around.</h1><p class="lead">Every page, topic and article on SMB AI Magazine.</p></div>
+  </section>
+  <div class="cols">
+    <section><h2 class="h">Pages</h2><ul>{pages.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></section>
+    <section><h2 class="h">Topics</h2><ul>{cats.map((c) => <li><a href={`/category/${c.slug}/`}>{c.name}</a></li>)}</ul></section>
+    <section><h2 class="h">Authors</h2><ul>{authors.map((a) => <li><a href={`/author/${a.id}/`}>{a.data.name}</a></li>)}</ul></section>
+  </div>
+  <section class="p-block"><div class="sec"><h2 class="h">All articles</h2><span class="meta">{all.length} articles</span></div>
+    <ul class="arts">{all.map((a) => <li><a href={url(a)}>{a.data.title}</a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:48px}
+  .cols .h{font-size:22px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+  ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .arts{columns:2 360px;display:block}.arts li{break-inside:avoid;margin-bottom:8px}
+  a:hover{color:var(--accent)}
+</style>

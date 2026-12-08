@@ -11,4 +11,4 @@ export async function getStaticPaths({ paginate }: any) {
 }
 const { page, name, intro } = Astro.props as any;
 ---
-<ListPage title={name} intro={intro} page={page} />
+<ListPage title={name} intro={intro} page={page} current={page.params?.cat ?? Astro.params.cat} />

@@ -1,16 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from './Card.astro';
-interface Props { title: string; intro?: string; page: any }
-const { title, intro, page } = Astro.props;
+import site from '../data/site.json';
+import categories from '../data/categories.json';
+import { allArticles, url, fmtDate, catName, firstCat } from '../lib/content';
+interface Props { title: string; intro?: string; page: any; current?: string; crumb?: string }
+const { title, intro, page, current, crumb = 'Latest' } = Astro.props;
+const all = await allArticles();
+const chips = categories
+  .map((c) => ({ ...c, count: all.filter((a) => a.data.categories.includes(c.slug)).length }))
+  .filter((c) => c.count > 0 && c.slug !== 'uncategorized')
+  .sort((a, b) => b.count - a.count);
+const readTime = (a: any) => Math.max(1, Math.round(((a.body || '').split(/\s+/).length) / 220));
+const desc = intro || `The latest ${title} news, interviews and insights for Canadian small and mid-sized businesses from ${site.name}.`;
+// numbered pagination: first, last, and two either side of the current page
+const pages: (number | '…')[] = [];
+for (let i = 1; i <= page.lastPage; i++) {
+  if (i === 1 || i === page.lastPage || Math.abs(i - page.currentPage) <= 2) pages.push(i);
+  else if (pages[pages.length - 1] !== '…') pages.push('…');
+}
+const pageUrl = (n: number) => n === 1 ? page.url.first ?? page.url.current.replace(/\/\d+\/$/, '/') : (page.url.first ?? page.url.current.replace(/\/\d+\/$/, '/')) + n + '/';
 ---
-<Base title={`${title}${page.currentPage > 1 ? ` – Page ${page.currentPage}` : ''} – SMB AI Magazine`} description={intro || `${title} articles from SMB AI Magazine.`}>
-  <div class="sec"><h1 class="h" style="font-size:34px">{title}</h1><span class="meta">{page.total} articles</span></div>
-  {intro && <p style="max-width:760px;color:#333;margin:0 0 28px">{intro}</p>}
-  <div class="grid4">{page.data.map((a: any) => <Card a={a} />)}</div>
-  <nav class="pager" aria-label="Pages">
-    {page.url.prev && <a class="btn btn-line" href={page.url.prev}>Newer</a>}
-    <span class="meta" style="align-self:center">Page {page.currentPage} of {page.lastPage}</span>
-    {page.url.next && <a class="btn btn-line" href={page.url.next}>Older</a>}
+<Base title={`${title}${page.currentPage > 1 ? ` – Page ${page.currentPage}` : ''} – SMB AI Magazine`} description={desc}>
+  <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/latest/">{crumb}</a>{current !== 'all' && <> / <span>{title}</span></>}</nav>
+
+  <header class="cat-head">
+    <h1 class="h">{title}</h1>
+    <p class="desc">{desc}</p>
+    <p class="meta"><strong>{page.total}</strong> articles · Newest first{page.currentPage > 1 && ` · Page ${page.currentPage} of ${page.lastPage}`}</p>
+  </header>
+
+  <nav class="chips" aria-label="Categories">
+    <a href="/latest/" class={current === 'all' ? 'on' : ''}>All articles</a>
+    {chips.map((c) => <a href={`/category/${c.slug}/`} class={current === c.slug ? 'on' : ''} aria-current={current === c.slug ? 'page' : undefined}>{c.name}</a>)}
   </nav>
+
+  <div class="layout">
+    <div class="list">
+      {page.data.map((a: any) => {
+        const c = firstCat(a);
+        return (
+          <article class="item">
+            <a href={url(a)} class="img" tabindex="-1" aria-hidden="true">
+              {a.data.image ? <img src={a.data.image} alt="" loading="lazy"> : <span class="ph"></span>}
+            </a>
+            <div>
+              {c && <a class="kick" href={`/category/${c}/`}>{catName(c)}</a>}
+              <h2 class="h"><a href={url(a)}>{a.data.title}</a></h2>
+              {a.data.excerpt && <p class="ex">{a.data.excerpt}</p>}
+              <p class="meta">{fmtDate(a.data.date)} · {readTime(a)} min read</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <aside class="side">
+      <div class="box dark">
+        <p class="kick" style="color:#9fb4e0">The magazine</p>
+        <h2 class="h">Read the latest issue</h2>
+        <p>Features, interviews and practical AI how-tos, free online every month.</p>
+        <a class="btn btn-accent" href="/about-us/#latest-issue">Read now</a>
+      </div>
+      <div class="box">
+        <h2 class="h">Get the SMB AI briefing</h2>
+        <p>New articles, podcast episodes and event news in your inbox.</p>
+        <a class="btn btn-dark" href="/subscription/">Subscribe free</a>
+      </div>
+      <div class="box">
+        <h2 class="h">Advertise with us</h2>
+        <p>Reach Canadian business decision-makers with ads, eBlasts, sponsored articles and podcasts.</p>
+        <a class="btn btn-line" href="/advertise-with-us/">See options</a>
+      </div>
+    </aside>
+  </div>
+
+  {page.lastPage > 1 && (
+    <nav class="pager" aria-label="Pages">
+      {page.url.prev && <a class="pg" href={page.url.prev}>← Newer</a>}
+      {pages.map((n) => n === '…' ? <span class="pg gap">…</span> : <a class={`pg${n === page.currentPage ? ' on' : ''}`} href={pageUrl(n)} aria-current={n === page.currentPage ? 'page' : undefined}>{n}</a>)}
+      {page.url.next && <a class="pg" href={page.url.next}>Older →</a>}
+    </nav>
+  )}
 </Base>
+
+<style>
+  .crumbs{margin-bottom:18px}.crumbs a:hover{color:var(--accent)}
+  .cat-head{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:20px}
+  .cat-head h1{font-size:clamp(34px,5vw,52px)}
+  .desc{font-size:18px;color:#333;max-width:780px;margin:10px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+  @media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}}
+  .chips a{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;background:#fff}
+  .chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .chips a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .layout{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+  .list{flex:1 1 600px;display:flex;flex-direction:column}
+  .item{display:flex;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .item:first-child{padding-top:0}
+  .img{flex:none;width:280px}
+  .img img,.ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--soft)}
+  .item h2{font-size:24px;line-height:1.2;margin:6px 0 8px}
+  .item h2 a:hover{color:var(--accent);text-decoration:none}
+  .ex{margin:0 0 8px;color:#333}
+  .side{flex:0 1 320px;display:flex;flex-direction:column;gap:20px;position:sticky;top:20px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .box .h{font-size:21px}.box p{margin:0;color:#333}
+  .box.dark{background:#111;color:#fff;border-color:#111}.box.dark .h{color:#fff}.box.dark p{color:#ccc}
+  .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:48px}
+  .pg{min-width:44px;height:44px;padding:0 12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;font-weight:600}
+  .pg:hover{border-color:var(--accent);text-decoration:none}
+  .pg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pg.gap{border:0}
+  @media (max-width:700px){
+    .item{flex-direction:column;gap:12px}
+    .img{width:100%}
+    .item h2{font-size:21px}
+    .side{position:static;flex-basis:100%}
+  }
+</style>

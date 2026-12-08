@@ -6,4 +6,4 @@ export async function getStaticPaths({ paginate }: any) {
 }
 const { page } = Astro.props as any;
 ---
-<ListPage title="Latest articles" page={page} />
+<ListPage title="All articles" page={page} current="all" intro="Every story from SMB AI Magazine: AI news, interviews, podcasts and practical guides for Canadian small and mid-sized businesses." />

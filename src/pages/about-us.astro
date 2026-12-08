@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import site from '../data/site.json';
+import { allArticles } from '../lib/content';
+const U = '/wp-content/uploads/2025/12/';
+const latest = (await allArticles()).slice(0, 4);
+const mission = [
+  { t: 'High-impact content', d: 'Expert-led articles and reports on AI strategy, marketing, operations and more, written for businesses of every size.' },
+  { t: 'Actionable reviews', d: 'Honest, in-depth reviews of AI tools and platforms, so you can decide what is right for your business.' },
+  { t: 'A connected ecosystem', d: 'Our magazine, podcast and annual summit bring together innovators, entrepreneurs and thought leaders.' },
+  { t: 'Economic empowerment', d: 'The knowledge and resources to build AI-powered strategies that help Canadian businesses grow.' },
+];
+const readers = [
+  { t: 'Entrepreneurs & founders', d: 'Owners looking for accessible, affordable AI to scale their startups.' },
+  { t: 'Mid-market executives', d: 'Managers and directors streamlining processes and lifting productivity with AI.' },
+  { t: 'Enterprise leaders', d: 'C-suite executives and strategists leading large-scale digital transformation.' },
+  { t: 'Innovators', d: 'Thought leaders at the frontier of AI, looking for deeper, cutting-edge insight.' },
+];
+const offer = [
+  { t: 'Tools & resources', d: 'Practical guides, templates and expert advice for using AI to grow.' },
+  { t: 'Networking & mentorship', d: 'A community of innovators to connect, collaborate and grow with.' },
+  { t: 'Expert insights', d: 'Real stories and interviews from leaders using AI to move their business forward.' },
+  { t: 'Opportunities', d: 'Access to funding, partnerships and growth strategies powered by AI.' },
+  { t: 'Inspiration', d: 'Success stories from founders who transformed their businesses with AI.' },
+];
+const channels = [
+  { t: 'The magazine', d: 'A monthly issue packed with features, interviews and how-tos.', href: '#latest-issue', cta: 'Read the latest issue' },
+  { t: 'The podcast', d: 'Practical AI for Canadian small business, every week.', href: '/podcast/', cta: 'Listen now' },
+  { t: 'Events', d: 'Summits and sessions that bring the AI business community together.', href: '/events/', cta: 'See events' },
+  { t: 'Newsletter', d: 'The most useful AI news for business, straight to your inbox.', href: '/subscription/', cta: 'Subscribe' },
+];
+---
+<Base title="About Us – SMB AI Magazine" description="SMB AI Magazine helps Canadian businesses of every size understand and use artificial intelligence. Backed by CanadianSME Media Group.">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kick" style="color:#9fb4e0">About SMB AI Magazine</p>
+      <h1 class="h">Making AI practical for every Canadian business.</h1>
+      <p class="lead">SMB AI Magazine is the go-to resource for businesses navigating artificial intelligence. Backed by the credibility of CanadianSME, we demystify AI, show how to apply it in real situations, and help businesses thrive in a fast-changing economy.</p>
+      <div class="btns">
+        <a class="btn btn-accent" href="#latest-issue">Read the latest issue</a>
+        <a class="btn btn-line light" href="/advertise-with-us/">Advertise with us</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src={`${U}WhatsApp-Image-2025-09-04-at-10.26.08-AM-1.jpeg`} alt="Business leaders smiling together" class="a">
+      <img src={`${U}Untitled-design-19.jpg`} alt="Two colleagues reviewing work together" class="b">
+    </div>
+  </section>
+
+  <section class="block split">
+    <div>
+      <p class="kick">Who we are</p>
+      <h2 class="h big">More than a magazine</h2>
+    </div>
+    <div class="body">
+      <p>With the world changing fast, businesses of every size need the tools, insights and resources to stay ahead. Whether you are just starting to explore AI or already scaling with advanced tools, SMB AI Magazine is your companion on the journey to smart growth, innovation and confident decision-making.</p>
+      <p class="meta">{site.group}</p>
+    </div>
+  </section>
+
+  <section class="vision">
+    <p class="kick" style="color:#cfdaf3">Our vision</p>
+    <blockquote>A future where every Canadian business, from the smallest startup to the largest corporation, leads with confidence, guided by the clarity AI can provide.</blockquote>
+    <p>We believe AI is not just a tool but a pathway to growth, efficiency and inspiration, helping Canadian entrepreneurs build resilient, purpose-driven businesses that adapt to any challenge.</p>
+  </section>
+
+  <section class="block">
+    <div class="sec"><h2 class="h">Our mission</h2></div>
+    <div class="grid-4">
+      {mission.map((m, i) => <div class="tile"><span class="num">0{i + 1}</span><h3 class="h">{m.t}</h3><p>{m.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="block split img-left">
+    <img src={`${U}WhatsApp-Image-2025-09-04-at-10.26.07-AM-1.jpeg`} alt="Two business owners in their office" class="side-img">
+    <div>
+      <p class="kick">Our readers</p>
+      <h2 class="h big">Who we write for</h2>
+      <div class="readers">
+        {readers.map((r) => <div><h3 class="h">{r.t}</h3><p>{r.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <p class="kick">Empowering business through practical AI</p>
+    <h2 class="h big" style="margin-bottom:28px">What we do for Canadian businesses</h2>
+    <div class="grid-5">
+      {offer.map((o) => <div class="tile white"><h3 class="h">{o.t}</h3><p>{o.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec"><h2 class="h">Find us everywhere</h2></div>
+    <div class="grid-4">
+      {channels.map((c) => <a class="chan" href={c.href}><h3 class="h">{c.t}</h3><p>{c.d}</p><span class="go">{c.cta} →</span></a>)}
+    </div>
+  </section>
+
+  <section class="block split" id="latest-issue">
+    <div>
+      <p class="kick">The magazine</p>
+      <h2 class="h big">Read the latest issue</h2>
+      <p class="body">Flip through the current edition online, free. Meet the people and companies putting AI to work across Canada.</p>
+      <a class="btn btn-dark" href="/our-authors/" style="margin-top:12px">Meet our authors</a>
+    </div>
+    <iframe src={site.currentIssue} title="SMB AI Magazine latest issue" loading="lazy" allowfullscreen class="issue"></iframe>
+  </section>
+
+  <section class="block">
+    <div class="sec"><h2 class="h">Latest stories</h2><a class="meta" href="/latest/">See all</a></div>
+    <div class="grid4">{latest.map((a) => <Card a={a} />)}</div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2 class="h">Want to reach Canada's AI-curious business leaders?</h2>
+      <p>Partner with SMB AI Magazine through ads, sponsored content, eBlasts and podcasts.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-dark" href="/advertise-with-us/">Advertise with us</a>
+      <a class="btn btn-line light" href="/get-in-touch/">Contact us</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#111;color:#fff;border-radius:8px;padding:56px 48px;overflow:hidden}
+  .hero-text{flex:1 1 440px}
+  .hero h1{color:#fff;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:10px 0 18px}
+  .lead{font-size:18px;color:#d6d6d6;max-width:600px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .light{color:#fff;border-color:#fff}
+  .hero-img{flex:1 1 340px;position:relative;min-height:340px}
+  .hero-img img{position:absolute;object-fit:cover;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .hero-img .a{width:78%;aspect-ratio:3/2;top:0;right:0}
+  .hero-img .b{width:48%;aspect-ratio:4/5;bottom:0;left:0;border:6px solid #111}
+  .block{margin-top:72px}
+  .split{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .split > *{flex:1 1 360px}
+  .big{font-size:clamp(28px,3.6vw,40px);margin-top:8px}
+  .body{font-size:18px;line-height:1.7}
+  .vision{margin-top:72px;background:var(--accent);color:#fff;border-radius:8px;padding:56px 48px}
+  .vision blockquote{font-family:var(--serif);font-size:clamp(24px,3.2vw,36px);line-height:1.25;margin:12px 0 20px;max-width:900px}
+  .vision p{max-width:760px;color:#e6ecf8;font-size:17px}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .grid-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .tile{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .tile.white{background:#fff}
+  .tile .h{font-size:20px}
+  .tile p{margin:0;color:#333}
+  .num{font:700 14px var(--sans);color:var(--accent)}
+  .side-img{width:100%;border-radius:8px;object-fit:cover;aspect-ratio:3/2}
+  .readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:22px}
+  .readers .h{font-size:19px;border-left:3px solid var(--accent);padding-left:10px}
+  .readers p{margin:6px 0 0;color:#333}
+  .soft{background:var(--soft);border-radius:8px;padding:48px}
+  .chan{border-top:4px solid var(--accent);background:var(--soft);border-radius:0 0 8px 8px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .chan:hover{text-decoration:none;background:#eceff5}
+  .chan .h{font-size:21px}.chan p{margin:0;color:#333;flex:1}
+  .go{font-weight:600;color:var(--accent)}
+  .issue{width:100%;height:520px;border:0;border-radius:8px;background:var(--soft)}
+  .cta{margin:72px 0 24px;background:#111;color:#fff;border-radius:8px;padding:44px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .cta .h{color:#fff;font-size:clamp(24px,3vw,32px)}
+  .cta p{color:#ccc;margin:8px 0 0}
+  .cta .btn-dark{background:var(--accent)}
+  @media (max-width:640px){
+    .hero,.vision,.soft,.cta{padding:32px 22px}
+    .hero-img{min-height:260px}
+    .issue{height:420px}
+  }
+</style>

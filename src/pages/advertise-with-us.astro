@@ -2,64 +2,164 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 const mail = `mailto:${site.advertiseEmail}?subject=${encodeURIComponent('Advertising enquiry – SMB AI Magazine')}`;
+const kit = `mailto:${site.advertiseEmail}?subject=${encodeURIComponent('Media kit request – SMB AI Magazine')}`;
 const options = [
-  { id: 'full-page-ads', name: 'Full-page print and digital ads', text: 'A full page in SMB AI Magazine, in the monthly issue that readers flip through online and share with their teams. Best for brand launches and campaigns that need room to tell a story.', good: 'Brand awareness, product launches, recruitment' },
-  { id: 'web-banners', name: 'Web banners', text: 'Banner placements across smbaimagazine.com, on the homepage, article pages and category pages, so your message sits beside the AI news business owners are already reading.', good: 'Always-on visibility, driving traffic to a landing page' },
-  { id: 'eblasts', name: 'eBlasts', text: 'A dedicated email sent on your behalf to our newsletter subscribers: decision-makers at Canadian small and mid-sized businesses who opted in to hear about AI and technology.', good: 'Event registrations, webinars, offers with a deadline' },
-  { id: 'sponsored-articles', name: 'Sponsored articles', text: 'A story about your product, research or point of view, written to our editorial standards and clearly labelled as sponsored. It stays on the site, is shared on our social channels and keeps bringing in readers from search.', good: 'Thought leadership, explaining a complex product, SEO value' },
-  { id: 'sponsored-podcasts', name: 'Sponsored podcasts', text: 'Sponsor an episode of the SMB AI podcast or join our hosts as a guest. Your company is mentioned in the episode, on the episode page and in the promotion around it.', good: 'Trust, executive profile, reaching listeners on the go' },
+  { id: 'full-page-ads', icon: '▣', name: 'Full-page ads', text: 'A full page in the monthly SMB AI Magazine issue that readers flip through online and share with their teams. Room to tell your story with impact.', good: ['Brand awareness', 'Product launches', 'Recruitment'] },
+  { id: 'web-banners', icon: '▭', name: 'Web banners', text: 'Banner placements on smbaimagazine.com, on the homepage, article and category pages, right beside the AI news business owners read.', good: ['Always-on visibility', 'Website traffic', 'Retargeting'] },
+  { id: 'eblasts', icon: '✉', name: 'eBlasts', text: 'A dedicated email sent on your behalf to our opted-in subscribers: decision-makers at Canadian small and mid-sized businesses.', good: ['Event sign-ups', 'Webinars', 'Time-limited offers'] },
+  { id: 'sponsored-articles', icon: '✎', name: 'Sponsored articles', text: 'Your product, research or point of view, written to our editorial standards and labelled as sponsored. It stays online and keeps bringing in readers from Google.', good: ['Thought leadership', 'Complex products', 'Long-term SEO'] },
+  { id: 'sponsored-podcasts', icon: '◉', name: 'Sponsored podcasts', text: 'Sponsor an episode of the SMB AI podcast, or join our hosts as a guest. Mentioned in the episode, on its page and in all promotion.', good: ['Trust and credibility', 'Executive profile', 'Audiences on the go'] },
+];
+const roles = [
+  { role: 'marketing managers', need: 'You need campaigns that deliver qualified leads and clear reporting.', give: 'Ready-made placements, fast turnaround and results after every campaign.' },
+  { role: 'marketing directors', need: 'You need to build your brand with the right audience, not just more impressions.', give: 'Multi-channel packages across print, web, email and podcast, planned around your calendar.' },
+  { role: 'CEOs', need: 'You want your company seen as a leader in how Canadian business uses AI.', give: 'Sponsored articles, interviews and podcast features that put your expertise in front of peers.' },
+];
+const packages = [
+  { name: 'Awareness', for: 'Get your brand known', items: ['Full-page ad', 'Web banners', 'Social media mentions'] },
+  { name: 'Lead generation', for: 'Fill your pipeline', items: ['eBlast to subscribers', 'Web banners', 'Landing-page traffic'], featured: true },
+  { name: 'Thought leadership', for: 'Be the expert voice', items: ['Sponsored article', 'Sponsored podcast', 'Newsletter feature'] },
+];
+const steps = [
+  { t: 'Tell us your goal', d: 'Awareness, leads, event sign-ups or thought leadership.' },
+  { t: 'Get the media kit', d: 'Rates, dates and specifications, the same day.' },
+  { t: 'Plan your campaign', d: 'We agree on a package and schedule that fits.' },
+  { t: 'Go live & see results', d: 'Your campaign runs, and we share the results with you.' },
 ];
 ---
 <Base title="Advertise With Us – SMB AI Magazine" description="Reach Canadian small and mid-sized business decision-makers with full-page ads, web banners, eBlasts, sponsored articles and sponsored podcasts in SMB AI Magazine.">
-  <section style="background:#111;color:#fff;border-radius:6px;padding:48px 32px;margin-bottom:40px">
-    <p class="kick" style="color:#9fb4e0">Advertise With Us</p>
-    <h1 class="h" style="color:#fff;font-size:clamp(32px,5vw,52px);max-width:820px;margin:8px 0 16px">Put your brand in front of the people deciding how Canadian businesses use AI.</h1>
-    <p style="max-width:720px;font-size:18px;color:#ddd">SMB AI Magazine is read by owners, CEOs and managers of Canadian small and mid-sized businesses who are looking for practical ways to use AI. If you are a marketing manager, marketing director or CEO who wants to reach them, we can build a package around your goals and budget.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
-      <a class="btn btn-accent" href={mail}>Request the media kit</a>
-      <a class="btn btn-line" style="color:#fff;border-color:#fff" href="/get-in-touch/">Contact our team</a>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kick" style="color:#9fb4e0">Advertise with SMB AI Magazine</p>
+      <h1 class="h">Reach the leaders deciding how Canadian business uses AI.</h1>
+      <p class="lead">Our readers are owners, CEOs and managers of Canadian small and mid-sized businesses, actively looking for AI tools, services and partners. Put your brand in front of them in print, online, by email and on air.</p>
+      <div class="btns">
+        <a class="btn btn-accent" href={kit}>Request the media kit</a>
+        <a class="btn btn-line light" href="#options">See advertising options</a>
+      </div>
     </div>
+    <ul class="hero-list" aria-label="Channels">
+      <li><span>Print & digital</span>Monthly magazine issue</li>
+      <li><span>Web</span>smbaimagazine.com</li>
+      <li><span>Email</span>Newsletter & eBlasts</li>
+      <li><span>Audio</span>SMB AI podcast</li>
+      <li><span>Network</span>{site.group.replace(/^A /, '')}</li>
+    </ul>
   </section>
 
-  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="who">
-    <h2 id="who" class="h" style="font-size:30px">Who you reach</h2>
-    <div class="grid2" style="margin-top:16px">
-      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Business decision-makers</h3><p>Founders, CEOs and senior managers who choose the tools, services and partners their companies buy.</p></div>
-      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Readers who are ready to act</h3><p>Our readers come to learn how to apply AI, automation and new technology in their own business, not just to read headlines.</p></div>
-      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Part of a wider network</h3><p>{site.group}. Packages can include our sister magazines, newsletters, podcasts and events across Canada.</p></div>
-      <div class="card" style="padding:20px"><h3 class="h" style="font-size:20px">Content that lasts</h3><p>Sponsored articles and podcast episodes stay online and keep attracting readers through search and social sharing.</p></div>
-    </div>
-  </section>
-
-  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="options">
-    <h2 id="options" class="h" style="font-size:30px">Ways to advertise</h2>
-    <div style="display:flex;flex-direction:column;gap:18px;margin-top:16px">
-      {options.map((o) => (
-        <article id={o.id} class="card" style="padding:24px;border-left:4px solid var(--accent)">
-          <h3 class="h" style="font-size:22px">{o.name}</h3>
-          <p style="margin:8px 0">{o.text}</p>
-          <p class="meta"><strong>Works well for:</strong> {o.good}</p>
-        </article>
+  <section class="block">
+    <div class="sec"><h2 class="h">Built for the people who buy advertising</h2></div>
+    <div class="roles">
+      {roles.map((r) => (
+        <div class="role">
+          <h3 class="h">For {r.role}</h3>
+          <p class="need">{r.need}</p>
+          <p><strong>What you get:</strong> {r.give}</p>
+        </div>
       ))}
     </div>
   </section>
 
-  <section style="border-top:3px solid var(--ink,#111);padding-top:16px;margin-top:40px" aria-labelledby="how">
-    <h2 id="how" class="h" style="font-size:30px">How it works</h2>
-    <ol style="font-size:17px;line-height:1.7;padding-left:22px;margin-top:12px">
-      <li>Tell us what you want to achieve: awareness, leads, event sign-ups or thought leadership.</li>
-      <li>We send you the media kit with rates, dates and specifications.</li>
-      <li>We agree on a package and a schedule that fits your campaign.</li>
-      <li>Your campaign goes live, and we share the results with you afterwards.</li>
+  <section class="block" id="options">
+    <div class="sec"><h2 class="h">Ways to advertise</h2><a class="meta" href={kit}>Get rates in the media kit</a></div>
+    <div class="opts">
+      {options.map((o) => (
+        <article id={o.id} class="opt">
+          <span class="icon" aria-hidden="true">{o.icon}</span>
+          <h3 class="h">{o.name}</h3>
+          <p>{o.text}</p>
+          <ul class="chips">{o.good.map((g) => <li>{g}</li>)}</ul>
+        </article>
+      ))}
+      <a class="opt opt-cta" href={mail}>
+        <h3 class="h">Not sure what fits?</h3>
+        <p>Tell us your goal and budget, and we will recommend the right mix.</p>
+        <span class="go">Talk to our team →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block soft">
+    <p class="kick">Popular packages</p>
+    <h2 class="h big">Combine channels for bigger results</h2>
+    <div class="packs">
+      {packages.map((p) => (
+        <div class={`pack${p.featured ? ' featured' : ''}`}>
+          {p.featured && <span class="badge">Most popular</span>}
+          <h3 class="h">{p.name}</h3>
+          <p class="for">{p.for}</p>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          <a class={`btn ${p.featured ? 'btn-accent' : 'btn-line'}`} href={mail}>Ask about this package</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec"><h2 class="h">How it works</h2></div>
+    <ol class="steps">
+      {steps.map((s, i) => <li><span class="n">{i + 1}</span><h3 class="h">{s.t}</h3><p>{s.d}</p></li>)}
     </ol>
   </section>
 
-  <section style="background:var(--accent);color:#fff;border-radius:6px;padding:36px 28px;margin:40px 0;text-align:center">
-    <h2 class="h" style="font-size:30px;color:#fff">Ready to plan your campaign?</h2>
-    <p style="margin:10px auto 20px;max-width:620px">Email <a href={mail} style="color:#fff;text-decoration:underline">{site.advertiseEmail}</a> or use our contact form, and our partnerships team will get back to you.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
-      <a class="btn btn-dark" href={mail}>Email our team</a>
-      <a class="btn btn-line" style="color:#fff;border-color:#fff" href="/get-in-touch/">Contact form</a>
+  <section class="cta">
+    <div>
+      <h2 class="h">Ready to plan your campaign?</h2>
+      <p>Email <a href={mail}>{site.advertiseEmail}</a> and our partnerships team will get back to you with options and rates.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-dark" href={kit}>Request the media kit</a>
+      <a class="btn btn-line light" href="/get-in-touch/">Contact form</a>
     </div>
   </section>
 </Base>
+
+<style>
+  .hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#111;color:#fff;border-radius:8px;padding:56px 48px}
+  .hero-text{flex:1 1 480px}
+  .hero h1{color:#fff;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:10px 0 18px}
+  .lead{font-size:18px;color:#d6d6d6;max-width:620px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .light{color:#fff;border-color:#fff}
+  .hero-list{flex:1 1 280px;list-style:none;margin:0;padding:0;border-left:3px solid var(--accent)}
+  .hero-list li{padding:14px 0 14px 20px;border-bottom:1px solid #2a2a2a;font-size:17px;font-weight:600}
+  .hero-list li:last-child{border-bottom:0}
+  .hero-list span{display:block;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9fb4e0;margin-bottom:4px}
+  .block{margin-top:72px}
+  .big{font-size:clamp(28px,3.6vw,40px);margin:8px 0 28px}
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .role{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:0 0 8px 8px;padding:26px}
+  .role .h{font-size:22px}
+  .role p{margin:10px 0 0;color:#333}
+  .need{font-style:italic;color:var(--muted)!important}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .opt{border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px}
+  .opt .h{font-size:23px}
+  .opt p{margin:0;color:#333;flex:1}
+  .icon{width:44px;height:44px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .chips{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{font-size:13px;background:var(--soft);border-radius:99px;padding:4px 12px;color:#333}
+  .opt-cta{background:var(--accent);color:#fff;border-color:var(--accent);justify-content:center}
+  .opt-cta:hover{text-decoration:none;background:var(--accent-dark)}
+  .opt-cta .h,.opt-cta p{color:#fff}
+  .go{font-weight:700}
+  .soft{background:var(--soft);border-radius:8px;padding:48px}
+  .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .pack{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:8px;position:relative}
+  .pack.featured{border:2px solid var(--accent);box-shadow:0 12px 30px rgba(43,79,150,.15)}
+  .badge{position:absolute;top:-12px;left:24px;background:var(--accent);color:#fff;font:600 12px var(--sans);padding:4px 10px;border-radius:99px}
+  .pack .h{font-size:24px}
+  .for{margin:0;color:var(--muted)}
+  .pack ul{margin:8px 0 16px;padding-left:20px;flex:1;line-height:1.9}
+  .pack .btn{justify-content:center}
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+  .steps li{position:relative;padding-top:8px}
+  .n{display:flex;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+  .steps .h{font-size:20px}
+  .steps p{margin:6px 0 0;color:#333}
+  .cta{margin:72px 0 24px;background:var(--accent);color:#fff;border-radius:8px;padding:44px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .cta .h{color:#fff;font-size:clamp(26px,3vw,34px)}
+  .cta p{color:#e6ecf8;margin:8px 0 0;max-width:620px}
+  .cta a:not(.btn){color:#fff;text-decoration:underline}
+  @media (max-width:640px){ .hero,.soft,.cta{padding:32px 22px} }
+</style>

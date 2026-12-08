@@ -1,7 +1,59 @@
 ---
-import SimplePage from '../components/SimplePage.astro';
+import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+const contacts = [
+  { label: 'General enquiries', name: 'Amanda', email: 'amanda@canadiansme.ca' },
+  { label: 'Advertising & partnerships', name: 'Partnerships team', email: site.advertiseEmail },
+  { label: 'Founder', name: 'SK Uddin', email: 'sk@canadiansme.ca' },
+  { label: 'Business development', name: 'Raoof', email: 'raoof@canadiansme.ca', phone: '+1 437 778 4446' },
+];
 ---
-<SimplePage id="get-in-touch" description="Contact the SMB AI Magazine team.">
-  {site.contactFormUrl && <iframe src={site.contactFormUrl} title="Contact form" style="width:100%;height:640px;border:0" loading="lazy"></iframe>}
-</SimplePage>
+<Base title="Get In Touch – SMB AI Magazine" description="Contact the SMB AI Magazine team: general enquiries, advertising, partnerships and story ideas.">
+  <section class="p-hero">
+    <div class="txt">
+      <p class="kick">Get in touch</p>
+      <h1 class="h">We'd love to hear from you.</h1>
+      <p class="lead">Story ideas, partnerships, advertising or feedback. Send us a message and the right person on our team will get back to you.</p>
+    </div>
+    <div class="side addr">
+      <p class="kick">Office</p>
+      <p>Cmarketing Inc<br>6345 Dixie Rd, Unit 202<br>Mississauga, ON L5T 1M9</p>
+    </div>
+  </section>
+
+  <section class="p-block wrapc">
+    <div class="form">
+      <h2 class="h big">Send us a message</h2>
+      {site.contactFormUrl && <iframe src={site.contactFormUrl} title="Contact form" loading="lazy"></iframe>}
+    </div>
+    <aside class="who">
+      <h2 class="h" style="font-size:24px">Contact the team directly</h2>
+      {contacts.map((c) => (
+        <div class="p-tile">
+          <p class="kick">{c.label}</p>
+          <p class="h" style="font-size:18px">{c.name}</p>
+          <a href={`mailto:${c.email}`} class="mail">{c.email}</a>
+          {c.phone && <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>}
+        </div>
+      ))}
+    </aside>
+  </section>
+
+  <section class="p-cta">
+    <div>
+      <h2 class="h">Looking to advertise?</h2>
+      <p>See full-page ads, web banners, eBlasts, sponsored articles and sponsored podcasts.</p>
+    </div>
+    <a class="btn btn-dark" href="/advertise-with-us/">Advertising options</a>
+  </section>
+</Base>
+<style>
+  .addr{border-left:3px solid var(--accent);padding-left:22px}
+  .addr p:not(.kick){color:#ddd;font-size:17px;line-height:1.6;margin:6px 0 0}
+  .wrapc{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .form{flex:1 1 560px}
+  .form iframe{width:100%;height:700px;border:1px solid var(--line);border-radius:8px;margin-top:20px}
+  .who{flex:0 1 340px;display:flex;flex-direction:column;gap:14px}
+  .who .p-tile{gap:4px}
+  .mail{color:var(--accent);font-weight:600;word-break:break-all}
+</style>

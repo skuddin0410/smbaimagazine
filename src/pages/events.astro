@@ -1,11 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import Events from '../components/Events.astro';
+const kinds = [
+  { t: 'Summits', d: 'Full-day gatherings of founders, executives and AI leaders from across Canada.' },
+  { t: 'Expos', d: 'Meet technology providers and see AI tools for business in action.' },
+  { t: 'Online sessions', d: 'Practical webinars and live podcast recordings you can join from anywhere.' },
+];
 ---
-<Base title="Events – SMB AI Magazine" description="Upcoming events for Canadian small and mid-sized businesses from CanadianSME Media Group.">
-  <div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <h1 class="h" style="font-size:42px">Events</h1>
-    <p style="margin:0;font-size:18px;color:#333">Summits, expos and online sessions from CanadianSME Media Group and our partners.</p>
+<Base title="Events – SMB AI Magazine" description="Upcoming summits, expos and online sessions for Canadian small and mid-sized businesses from CanadianSME Media Group.">
+  <section class="p-hero">
+    <div class="txt">
+      <p class="kick">Events</p>
+      <h1 class="h">Meet the people shaping AI in Canadian business.</h1>
+      <p class="lead">Summits, expos and online sessions from CanadianSME Media Group and our partners.</p>
+      <div class="p-btns"><a class="btn btn-accent" href="#upcoming">See upcoming events</a><a class="btn btn-light" href="/advertise-with-us/">Sponsor an event</a></div>
+    </div>
+  </section>
+
+  <section class="p-block" id="upcoming">
+    <div class="sec"><h2 class="h">Upcoming events</h2></div>
     <Events />
-  </div>
+  </section>
+
+  <section class="p-block p-soft">
+    <p class="kick">What we run</p>
+    <h2 class="h big" style="margin:6px 0 28px">Ways to join us</h2>
+    <div class="p-grid">{kinds.map((k) => <div class="p-tile"><h3 class="h">{k.t}</h3><p>{k.d}</p></div>)}</div>
+  </section>
+
+  <section class="p-cta">
+    <div>
+      <h2 class="h">Never miss an event</h2>
+      <p>Subscribe and be the first to hear about new dates, speakers and early-bird tickets.</p>
+    </div>
+    <a class="btn btn-dark" href="/subscription/">Subscribe free</a>
+  </section>
 </Base>

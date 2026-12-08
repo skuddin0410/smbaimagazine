@@ -3,17 +3,91 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { allArticles } from '../lib/content';
 const all = await allArticles();
-const authors = (await getCollection('authors')).map((a) => ({ a, n: all.filter((x) => x.data.author === a.id).length })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n);
+const list = (await getCollection('authors')).map((a) => ({ a, n: all.filter((x) => x.data.author === a.id).length }));
+const leadIds = ['varun-k-sirohi', 'varun-and-kree', 'khaleeluddin'];
+const lead = leadIds.map((id) => list.find((x) => x.a.id === id)).filter(Boolean) as typeof list;
+const rest = list.filter((x) => !leadIds.includes(x.a.id)).sort((x, y) => y.n - x.n || x.a.data.name.localeCompare(y.a.data.name));
+const total = all.length;
+const ini = (s: string) => s.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const short = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
 ---
-<Base title="Our Authors – SMB AI Magazine">
-  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <h1 class="h" style="font-size:42px">Our Authors</h1>
-    {authors.map(({ a, n }) => (
-      <a href={`/author/${a.id}/`} style="display:flex;flex-direction:column;gap:8px;padding:20px 0;border-top:1px solid var(--line)">
-        <span class="h" style="font-size:24px">{a.data.name}</span>
-        {a.body?.trim() && <span style="color:#333">{a.body.trim()}</span>}
-        <span class="meta">{n} {n === 1 ? 'article' : 'articles'}</span>
-      </a>
-    ))}
-  </div>
+<Base title="Our Authors – SMB AI Magazine" description="Meet the editors, hosts and expert contributors behind SMB AI Magazine.">
+  <section class="p-hero">
+    <div class="txt">
+      <p class="kick">Our authors</p>
+      <h1 class="h">The people behind SMB AI Magazine.</h1>
+      <p class="lead">Editors, podcast hosts and expert contributors who turn the fast-moving world of AI into practical guidance for Canadian businesses.</p>
+      <div class="p-btns"><a class="btn btn-accent" href="#contributors">Meet our contributors</a><a class="btn btn-light" href="/get-in-touch/">Write for us</a></div>
+    </div>
+    <div class="side stats">
+      <div><strong>{total}</strong><span>articles published</span></div>
+      <div><strong>{list.filter((x) => x.n > 0).length}</strong><span>authors and contributors</span></div>
+      <div><strong>Weekly</strong><span>new podcast episodes</span></div>
+    </div>
+  </section>
+
+  <section class="p-block">
+    <div class="sec"><h2 class="h">Editorial team & hosts</h2></div>
+    <div class="leads">
+      {lead.map(({ a, n }) => (
+        <article class="lead-card">
+          <a href={`/author/${a.id}/`} class="ph">{a.data.photo ? <img src={a.data.photo} alt={a.data.name} loading="lazy"> : <span>{ini(a.data.name)}</span>}</a>
+          <div class="body">
+            {a.data.role && <p class="kick">{a.data.role}</p>}
+            <h3 class="h"><a href={`/author/${a.id}/`}>{a.data.name}</a></h3>
+            {a.body?.trim() && <p>{short(a.body.trim(), 240)}</p>}
+            <a class="more" href={`/author/${a.id}/`}>{n > 0 ? `${n} ${n === 1 ? 'article' : 'articles'} →` : 'View profile →'}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="p-block" id="contributors">
+    <div class="sec"><h2 class="h">Contributors</h2><span class="meta">{rest.length} contributors</span></div>
+    <div class="contribs">
+      {rest.map(({ a, n }) => { const Tag = n > 0 ? 'a' : 'div'; return (
+        <Tag class="contrib" href={n > 0 ? `/author/${a.id}/` : undefined}>
+          <span class="av">{a.data.photo ? <img src={a.data.photo} alt="" loading="lazy"> : ini(a.data.name)}</span>
+          <span class="h name">{a.data.name}</span>
+          {a.data.role && <span class="meta">{a.data.role}</span>}
+          {a.body?.trim() && <span class="bio">{short(a.body.trim(), 150)}</span>}
+          {n > 0 && <span class="more">{n} {n === 1 ? 'article' : 'articles'} →</span>}
+        </Tag>
+      ); })}
+    </div>
+  </section>
+
+  <section class="p-cta">
+    <div>
+      <h2 class="h">Have expertise to share?</h2>
+      <p>We welcome articles from business leaders, founders and AI practitioners. Tell us your idea and we will get back to you.</p>
+    </div>
+    <div class="p-btns" style="margin:0"><a class="btn btn-dark" href="/get-in-touch/">Pitch an article</a><a class="btn btn-light" href="/advertise-with-us/#sponsored-articles">Sponsored articles</a></div>
+  </section>
 </Base>
+
+<style>
+  .stats{display:grid;gap:0;border-left:3px solid var(--accent)}
+  .stats div{padding:14px 0 14px 22px;border-bottom:1px solid #2a2a2a;display:flex;flex-direction:column}
+  .stats div:last-child{border-bottom:0}
+  .stats strong{font-family:var(--serif);font-size:32px;color:#fff;line-height:1.1}
+  .stats span{color:#bbb;font-size:14px}
+  .leads{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .lead-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .lead-card .ph{display:block;aspect-ratio:1/1;background:var(--soft)}
+  .lead-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .lead-card .ph span{display:flex;height:100%;align-items:center;justify-content:center;font:700 64px var(--serif);color:var(--accent)}
+  .lead-card .body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .lead-card .h{font-size:24px}
+  .lead-card .h a:hover{color:var(--accent);text-decoration:none}
+  .lead-card p:not(.kick){margin:0;color:#333;flex:1}
+  .more{font-weight:600;color:var(--accent)}
+  .contribs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .contrib{border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  a.contrib:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .av{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 28px var(--serif);margin-bottom:8px}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .name{font-size:20px}
+  .bio{color:#333;font-size:15px;flex:1}
+</style>

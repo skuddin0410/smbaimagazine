@@ -1,21 +1,127 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
-import { allArticles } from '../lib/content';
+import { allArticles, url, fmtDate } from '../lib/content';
 const entry = await getEntry('pages', 'podcast');
-const { Content } = await render(entry!);
+const d = entry!.data;
 const episodes = (await allArticles()).filter((a) => a.data.categories.includes('podcast'));
+const [latest, ...rest] = episodes;
+const hosts = [
+  { name: 'Varun K Sirohi', role: 'Co-Founder & Host · Editorial Director, SMB AI Magazine', photo: '/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-16-at-3.32.59-PM.jpeg', href: '/author/varun-k-sirohi/', bio: 'A media professional and technology storyteller focused on AI, emerging technologies and digital transformation.' },
+  { name: 'Kree Govender', role: 'Co-Founder & Host · SMB Area Lead, Microsoft Canada', photo: '/wp-content/uploads/2026/07/30094bd08c95f0197a060ccc982c1744.jpeg', href: '/author/varun-and-kree/', bio: 'A senior leader passionate about people, high-performance teams, innovation and business transformation.' },
+];
+const listen = [
+  { name: 'Podcast website', href: 'https://www.smbaipodcast.com/' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@SMBAIHUB/featured' },
+];
 ---
-<Base title="SMB AI Podcast – AI Breakdown – SMB AI Magazine" description="Practical AI conversations for Canadian small and mid-sized businesses, hosted by Varun K. Sirohi and Kree Govender.">
-  <div style="display:flex;flex-direction:column;gap:48px">
-    <section style="display:flex;flex-direction:column;gap:16px;align-items:center">
-      <span class="kick">SMB AI Podcast</span>
-      <h1 class="h" style="font-size:42px;text-align:center">{entry!.data.heading}</h1>
-      <div class="prose"><Content /></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-dark" href="https://www.smbaipodcast.com/" rel="noopener">Podcast website</a><a class="btn btn-line" href="/advertise-with-us/#sponsored-podcasts">Sponsor an episode</a></div>
+<Base title="SMB AI Podcast – AI Breakdown – SMB AI Magazine" description="Practical AI conversations for Canadian small and mid-sized businesses, hosted by Varun K. Sirohi and Kree Govender." image="/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-07-at-10.34.39-AM.jpeg">
+  <section class="p-hero">
+    <div class="txt">
+      <p class="kick">The SMB AI Podcast</p>
+      <h1 class="h">{d.heading ?? 'SMB AI Podcast – AI Breakdown'}</h1>
+      <p class="lead">Practical, experience-driven conversations with AI founders, technology leaders and business innovators. Real examples, real strategies, every week.</p>
+      <div class="p-btns">
+        {latest && <a class="btn btn-accent" href={url(latest)}>▶ Play the latest episode</a>}
+        <a class="btn btn-light" href="/advertise-with-us/#sponsored-podcasts">Sponsor an episode</a>
+      </div>
+      <p class="meta listen">Also on: {listen.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} rel="noopener">{l.name}</a></>)}</p>
+    </div>
+    <div class="side"><img class="cover" src="/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-07-at-10.34.39-AM.jpeg" alt="SMB AI Podcast – AI Breakdown"></div>
+  </section>
+
+  {latest && (
+    <section class="p-block">
+      <div class="sec"><h2 class="h">Latest episode</h2><span class="meta">{episodes.length} episodes</span></div>
+      <div class="latest">
+        <a href={url(latest)} class="lt-img">{latest.data.image && <img src={latest.data.image} alt="" loading="lazy">}</a>
+        <div class="lt-body">
+          <p class="kick">{fmtDate(latest.data.date)}</p>
+          <h3 class="h"><a href={url(latest)}>{latest.data.title}</a></h3>
+          {latest.data.excerpt && <p>{latest.data.excerpt}</p>}
+          {latest.data.podcast && <iframe src={latest.data.podcast} title={`Listen: ${latest.data.title}`} height="200" loading="lazy"></iframe>}
+        </div>
+      </div>
     </section>
-    {entry!.data.youtube && <section><div class="sec"><h2 class="h">Video series</h2><a class="meta" href="https://www.youtube.com/@SMBAIHUB/featured" rel="noopener">More on YouTube</a></div><div class="grid2">{entry!.data.youtube.map((id) => <iframe class="embed" src={`https://www.youtube-nocookie.com/embed/${id}`} title="SMB AI Podcast video" loading="lazy" allowfullscreen></iframe>)}</div></section>}
-    <section><div class="sec"><h2 class="h">All episodes</h2><span class="meta">{episodes.length} episodes</span></div><div class="grid4">{episodes.map((a) => <Card a={a} />)}</div></section>
-  </div>
+  )}
+
+  <section class="p-block p-soft">
+    <p class="kick">Your hosts</p>
+    <h2 class="h big" style="margin:6px 0 28px">Meet Varun and Kree</h2>
+    <div class="hosts">
+      {hosts.map((h) => (
+        <a class="host" href={h.href}>
+          <img src={h.photo} alt={h.name} loading="lazy">
+          <div><h3 class="h">{h.name}</h3><p class="meta">{h.role}</p><p>{h.bio}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="p-block about">
+    <div>
+      <p class="kick">About the show</p>
+      <h2 class="h big">Not theory. Practical AI for real businesses.</h2>
+    </div>
+    <div class="about-txt">
+      <p>Each episode highlights real-world AI applications, practical strategies and leadership insights from people using AI to improve productivity, automate processes, enhance customer experiences and build more resilient businesses.</p>
+      <p>Through expert perspectives, emerging trends and real business examples, AI Breakdown helps leaders understand and confidently embrace the future of artificial intelligence.</p>
+    </div>
+  </section>
+
+  {d.youtube && d.youtube.length > 0 && (
+    <section class="p-block">
+      <div class="sec"><h2 class="h">Watch the video series</h2><a class="meta" href="https://www.youtube.com/@SMBAIHUB/featured" rel="noopener">More on YouTube</a></div>
+      <div class="vids">{d.youtube.map((id) => <iframe class="embed" src={`https://www.youtube-nocookie.com/embed/${id}`} title="SMB AI Podcast video" loading="lazy" allowfullscreen></iframe>)}</div>
+    </section>
+  )}
+
+  <section class="p-block">
+    <div class="sec"><h2 class="h">All episodes</h2><span class="meta">Newest first</span></div>
+    <div class="eps">
+      {rest.map((a) => (
+        <a class="ep" href={url(a)}>
+          {a.data.image ? <img src={a.data.image} alt="" loading="lazy"> : <span class="noimg"></span>}
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="meta">{fmtDate(a.data.date)}</span>
+          <span class="h">{a.data.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="p-cta">
+    <div>
+      <h2 class="h">Put your brand on the show</h2>
+      <p>Sponsor an episode or join our hosts as a guest, and reach business leaders who are actively exploring AI.</p>
+    </div>
+    <div class="p-btns" style="margin:0"><a class="btn btn-dark" href="/advertise-with-us/#sponsored-podcasts">Sponsor an episode</a><a class="btn btn-light" href="/get-in-touch/">Be a guest</a></div>
+  </section>
 </Base>
+
+<style>
+  .cover{width:100%;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  .listen{color:#aaa;margin-top:18px}.listen a{color:#fff;text-decoration:underline}
+  .latest{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+  .lt-img{flex:1 1 380px}.lt-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+  .lt-body{flex:1 1 420px;display:flex;flex-direction:column;gap:10px}
+  .lt-body .h{font-size:clamp(24px,3vw,32px)}
+  .lt-body p{margin:0;color:#333}
+  .lt-body iframe{width:100%;border:0;margin-top:8px}
+  .hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .host{display:flex;gap:20px;background:#fff;border-radius:10px;padding:24px;align-items:flex-start}
+  .host:hover{text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .host img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none}
+  .host .h{font-size:22px}.host p{margin:6px 0 0;color:#333}
+  .about{display:flex;flex-wrap:wrap;gap:40px}
+  .about > *{flex:1 1 360px}
+  .about-txt p{font-size:18px;line-height:1.7;margin:0 0 14px}
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+  .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+  .ep{display:flex;flex-direction:column;gap:8px;position:relative}
+  .ep img,.noimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft);display:block}
+  .play{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .ep .h{font-size:18px;line-height:1.3}
+  .ep:hover{text-decoration:none}.ep:hover .h{color:var(--accent)}
+  @media (max-width:640px){ .host{flex-direction:column} }
+</style>

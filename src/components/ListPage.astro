@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import categories from '../data/categories.json';
 import { allArticles, url, fmtDate, catName, firstCat } from '../lib/content';
-interface Props { title: string; intro?: string; page: any; current?: string; crumb?: string }
-const { title, intro, page, current, crumb = 'Latest' } = Astro.props;
+interface Props { title: string; intro?: string; page: any; current?: string; crumb?: string; crumbUrl?: string; photo?: string; role?: string }
+const { title, intro, page, current, crumb = 'Latest', crumbUrl = '/latest/', photo, role } = Astro.props;
 const all = await allArticles();
 const chips = categories
   .map((c) => ({ ...c, count: all.filter((a) => a.data.categories.includes(c.slug)).length }))
@@ -21,12 +21,16 @@ for (let i = 1; i <= page.lastPage; i++) {
 const pageUrl = (n: number) => n === 1 ? page.url.first ?? page.url.current.replace(/\/\d+\/$/, '/') : (page.url.first ?? page.url.current.replace(/\/\d+\/$/, '/')) + n + '/';
 ---
 <Base title={`${title}${page.currentPage > 1 ? ` – Page ${page.currentPage}` : ''} – SMB AI Magazine`} description={desc}>
-  <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/latest/">{crumb}</a>{current !== 'all' && <> / <span>{title}</span></>}</nav>
+  <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={crumbUrl}>{crumb}</a>{current !== 'all' && <> / <span>{title}</span></>}</nav>
 
-  <header class="cat-head">
+  <header class={`cat-head${photo ? ' with-photo' : ''}`}>
+    {photo && <img class="au-photo" src={photo} alt={title}>}
+    <div>
+    {role && <p class="kick">{role}</p>}
     <h1 class="h">{title}</h1>
     <p class="desc">{desc}</p>
     <p class="meta"><strong>{page.total}</strong> articles · Newest first{page.currentPage > 1 && ` · Page ${page.currentPage} of ${page.lastPage}`}</p>
+    </div>
   </header>
 
   <nav class="chips" aria-label="Categories">
@@ -85,6 +89,8 @@ const pageUrl = (n: number) => n === 1 ? page.url.first ?? page.url.current.repl
 <style>
   .crumbs{margin-bottom:18px}.crumbs a:hover{color:var(--accent)}
   .cat-head{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:20px}
+  .with-photo{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .au-photo{width:140px;height:140px;border-radius:50%;object-fit:cover;flex:none}
   .cat-head h1{font-size:clamp(34px,5vw,52px)}
   .desc{font-size:18px;color:#333;max-width:780px;margin:10px 0}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}

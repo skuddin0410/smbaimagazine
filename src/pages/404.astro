@@ -1,10 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import { allArticles, url, fmtDate } from '../lib/content';
+const latest = (await allArticles()).slice(0, 3);
 ---
 <Base title="Page not found – SMB AI Magazine" noindex>
-  <div style="max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:16px;padding:40px 0">
-    <h1 class="h" style="font-size:42px">We couldn't find that page</h1>
-    <p>Try a search, or go back to the <a href="/" style="color:var(--accent);font-weight:600">homepage</a>.</p>
-    <form action="/search/" style="display:flex;gap:8px;justify-content:center"><label for="q4" class="sr">Search</label><input id="q4" name="q" type="search" placeholder="Search articles"><button class="btn btn-accent">Search</button></form>
-  </div>
+  <section class="p-hero">
+    <div class="txt">
+      <p class="kick">Error 404</p>
+      <h1 class="h">We couldn't find that page.</h1>
+      <p class="lead">It may have moved. Try a search, or start from the homepage.</p>
+      <form action="/search/" class="p-btns" role="search"><label for="q4" class="sr">Search</label><input id="q4" name="q" type="search" placeholder="Search articles" style="flex:1;min-width:200px;max-width:360px;background:#1c1c1c;color:#fff;border-color:#444"><button class="btn btn-accent">Search</button><a class="btn btn-light" href="/">Homepage</a></form>
+    </div>
+  </section>
+  <section class="p-block">
+    <div class="sec"><h2 class="h">Latest stories</h2></div>
+    <div class="p-grid">
+      {latest.map((a) => <a class="p-tile" href={url(a)}>{a.data.image && <img src={a.data.image} alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px">}<span class="meta">{fmtDate(a.data.date)}</span><span class="h">{a.data.title}</span></a>)}
+    </div>
+  </section>
 </Base>

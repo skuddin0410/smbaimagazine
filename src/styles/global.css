@@ -32,3 +32,23 @@ img{max-width:100%;height:auto}
 .embed{position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:4px}
 .pager{display:flex;gap:12px;justify-content:center;margin-top:40px}
 input[type=search],input[type=email]{height:44px;border:1px solid #c9c7c1;border-radius:4px;padding:0 14px;font:400 15px var(--sans)}
+/* Shared look for designed pages (About, Authors, Podcast, Contact, Newsletter, Events…) */
+.p-hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#111;color:#fff;border-radius:8px;padding:56px 48px}
+.p-hero .txt{flex:1 1 460px}
+.p-hero h1{color:#fff;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:10px 0 16px}
+.p-hero .lead{font-size:18px;color:#d6d6d6;max-width:620px;margin:0}
+.p-hero .kick{color:#9fb4e0}
+.p-hero .side{flex:1 1 300px}
+.p-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn-light{color:#fff;border:1px solid #fff}
+.p-block{margin-top:72px}
+.p-soft{background:var(--soft);border-radius:8px;padding:48px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.p-tile{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.p-tile .h{font-size:20px}.p-tile p{margin:0;color:#333}
+.p-cta{margin:72px 0 24px;background:var(--accent);color:#fff;border-radius:8px;padding:44px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.p-cta .h{color:#fff;font-size:clamp(24px,3vw,32px)}
+.p-cta p{color:#e6ecf8;margin:8px 0 0;max-width:620px}
+.p-cta a:not(.btn){color:#fff;text-decoration:underline}
+.big{font-size:clamp(28px,3.6vw,40px)}
+@media (max-width:640px){.p-hero,.p-soft,.p-cta{padding:32px 22px}}

@@ -36,7 +36,7 @@ const topics = categories
   .map((c) => ({ ...c, items: all.filter((a) => a.data.categories.includes(c.slug)) }))
   .filter((c) => c.items.length > 0 && !['uncategorized', 'latest-news', 'podcast', 'email-interview', 'artificial-intelligence'].includes(c.slug))
   .sort((a, b) => b.items.length - a.items.length).slice(0, 8);
-const people = (await getCollection('authors')).filter((a) => a.data.photo);
+const people = (await getCollection('authors')).filter((a) => a.data.photo && all.some((x) => x.data.author === a.id));
 ---
 <Base title={`${site.name} – ${site.tagline}`}>
   <div style="display:flex;flex-direction:column;gap:56px">

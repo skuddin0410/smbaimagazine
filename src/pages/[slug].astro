@@ -35,10 +35,16 @@ if (kind === 'article') {
   };
   initials = (names[d.author] ?? d.author).split(/\s+/).filter((w: string) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w: string) => w[0].toUpperCase()).join('');
 }
+// Duplicate copies kept from the old site ("-2" addresses) point Google to the original article
+let canonicalPath: string | undefined;
+if (kind === 'article' && /-2$/.test(entry.id)) {
+  const orig = (await allArticles()).find((a) => a.id === entry.id.replace(/-2$/, '') && a.data.title.trim() === d.title.trim());
+  if (orig) canonicalPath = `/${orig.id}/`;
+}
 const short = (s: string, n = 60) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s;
 ---
 {kind === 'article' ? (
-<Base title={d.seoTitle || d.title} description={d.seoDescription || d.excerpt} image={d.image} type="article" published={d.date}>
+<Base title={d.seoTitle || d.title} description={d.seoDescription || d.excerpt} image={d.image} type="article" published={d.date} canonicalPath={canonicalPath}>
   <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a> / {cat && <><a href={`/category/${cat}/`}>{catName(cat)}</a> / </>}<span>{short(d.title)}</span></nav>
   <div class="art-layout">
     <article class="art-main" data-pagefind-body>

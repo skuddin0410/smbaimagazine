@@ -5,9 +5,9 @@ import '../styles/global.css';
 import site from '../data/site.json';
 import Newsletter from '../components/Newsletter.astro';
 
-interface Props { title: string; description?: string; image?: string; type?: string; published?: Date; noindex?: boolean }
-const { title, description = site.tagline, image, type = 'website', published, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+interface Props { title: string; description?: string; image?: string; type?: string; published?: Date; noindex?: boolean; canonicalPath?: string }
+const { title, description = site.tagline, image, type = 'website', published, noindex = false, canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image || '/brand/logo-dark.png', Astro.site).href;
 const year = new Date().getFullYear();
 ---

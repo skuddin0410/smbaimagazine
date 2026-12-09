@@ -52,3 +52,6 @@ input[type=search],input[type=email]{height:44px;border:1px solid #c9c7c1;border
 .p-cta a:not(.btn){color:#fff;text-decoration:underline}
 .big{font-size:clamp(28px,3.6vw,40px)}
 @media (max-width:640px){.p-hero,.p-soft,.p-cta{padding:32px 22px}}
+/* Long web addresses inside article text wrap on phones instead of widening the page */
+.prose{overflow-wrap:break-word}
+.prose a,.prose strong,.prose code{overflow-wrap:anywhere}
